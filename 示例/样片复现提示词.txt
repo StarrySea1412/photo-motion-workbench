@@ -1,0 +1,25 @@
+微动工坊　｜　同一张虚构商品照的试验记录
+
+一　静帧
+画境 MCP · image-2.6
+纯文字生成。请求 960 × 1280 一张，实际收到 1086 × 1448，仍为 3:4。
+这是画境配置中的模型名，未核实中转服务对应的底层模型。渠道可能计费，本次账单金额未知。
+
+Photorealistic editorial beauty product photograph, vertical portrait 3:4, high detail. One naturally proportioned adult hand in an ivory oatmeal rib-knit cuff enters only through the lower right edge. It holds one slim, rectangular, rounded-edge amber glass body-oil bottle with a softly satin champagne gold cylindrical cap. The bottle has a flat front face with a crisp restrained cream typographic print, just the invented word NOEMA and smaller BODY OIL and 50 mL. The front is legible and unobstructed, the thumb rests on a side edge, natural short nude nails. Bottle centered slightly to the right, angled about eight degrees, fully within frame with room above, height about half of the image. Crisp rim highlights, warm afternoon sun reflecting in amber liquid. Background is a dark defocused brown stone garden path with a few widely separated small out-of-focus golden fallen ginkgo leaves and dappled bokeh. Clean upper left negative space. Authentic handheld close-up like a stylish phone snapshot. No face, no other people or products, no overlay text or watermark, no montage, no UI, no flying objects. Keep the lower cuff connected to the bottom edge. Straight vertical 3:4 composition. Emphasize realistic physical grip, realistic skin creases and precise clean printing.
+
+二　本地成片
+原图直接读取。整图轻推、分层横移、手持微摆各一条。
+3:4，短边 1080，时长 3 秒，30 fps，幅度 100%，循环，无补边、无固定字幕。
+自动估计深度和前景，无手工涂改。微摆 GIF 为短边 360，12 fps。
+
+三　云端对照
+画境 MCP · 智谱 CogVideoX-Flash · 首帧为上述虚构商品图。
+请求 960 × 1280 一条。返回 960 × 1280，189 帧，37 fps，约 5.11 秒。
+已保留右下 AI 生成标识。注意约 2.8 到 3.8 秒时容量字形发生变化。
+
+固定机位，单个慢动作。原图中握着护肤瓶的手腕轻轻向左转动一点，让一条窄窄的窗光从瓶肩自然滑过，然后停稳。始终保持商品正面清晰，保持瓶盖、瓶身轮廓、瓶上文字和手指数量及抓握位置完全不变。背景保持原样，不开盖，不挤压，不加字幕，不切镜。
+
+四　正式制作时的替换字段
+将英文静帧中的商品描述、包装文字、场景和手持方式替换为真实资料。提示词无法保证包装规格或指法真实。
+带参考图时，请用「穿搭组图」创建对应计划。最终文案应基于实物核对结果，建议作为固定字幕后加。
+生成模型具有随机性，即使提示词相同也无法保证复现同一张照片。请直接复用随包的示例原图来比较动作版本。

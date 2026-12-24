@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一张照片，四种动效 · 微动工坊</title>
+<link rel="icon" href="app/static/logo.svg"><script defer src="app/static/guide.js"></script>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#202e26;--quiet:#5f685e;--green:#294932;--paper:#fffdf7;--orange:#af471d;--line:#dadfd5}
+body{background:#f4f5ef;color:var(--ink);margin:0;font:15px/1.75 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--orange)}
+nav,main,footer{width:min(1130px,93%);margin:auto}
+nav,nav div,.launch,.topline,.cross,.viewer,.links,.stat{display:flex;align-items:center}
+nav{padding:18px 0;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
+nav strong{font-size:19px}nav img{margin-right:10px;width:36px}
+nav div{gap:18px}nav div:first-child{gap:0}nav a{font-size:14px;text-decoration:none}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,3.5vw,48px);line-height:1.28;letter-spacing:-1px;font-weight:710;margin:14px 0}
+h2{font-size:25px;line-height:1.35;margin-bottom:14px}
+h3{font-size:17px;margin-bottom:6px}
+p{color:var(--quiet)}
+section{margin:0 0 30px;scroll-margin-top:20px}
+.hero,.pair,.three,.cost{display:grid;gap:16px}
+.hero{grid-template-columns:1fr 1.1fr;align-items:center;gap:5%;padding:32px 0 0}
+.frame{background:#dfdfd3;border-radius:24px;display:flex;align-items:center;justify-content:center}
+.viewer{width:100%;height:clamp(485px,74vh,670px);justify-content:center}
+.viewer img,.viewer video{max-width:100%;height:100%;object-fit:contain;display:block;border-radius:20px}
+[hidden]{display:none!important}
+.eyebrow{font-size:13px;color:var(--orange);font-weight:680;letter-spacing:1.6px}
+.intro{font-size:16px;line-height:1.9;margin:12px 0 21px;max-width:510px}
+.controls{display:flex;gap:7px;flex-wrap:wrap;max-width:530px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:#fffefa;color:var(--green);border:1px solid var(--line);border-radius:10px;font-weight:560;padding:8px 12px;font-size:14px;transition:all .14s}
+button:hover{border-color:var(--green)}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#shot{margin-top:16px;font-size:14px;padding:14px 18px;border-radius:14px;background:#e6ebdf;color:#364831;min-height:78px}
+.links{gap:17px;flex-wrap:wrap;font-size:13px;margin:12px 0 0}
+.launch{padding:17px 20px;background:var(--green);color:var(--paper);border-radius:16px;gap:18px;align-items:flex-start}
+.launch b{font-size:16px;flex:none}.launch p{color:#e5eddf;font-size:14px}
+.pair{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}
+.box{padding:26px;border-radius:17px;background:var(--paper);border:1px solid var(--line)}
+.box .eyebrow{margin-bottom:11px}
+.box p+p{margin-top:12px}
+.ringGallery{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:26px;align-items:center}
+.ringGallery video{width:100%;height:clamp(382px,65vh,600px);object-fit:contain;background:#e8e6da;border-radius:15px}
+.ringGallery img{width:100%;margin-top:15px;border-radius:10px}
+@media(max-width:710px){.ringGallery{grid-template-columns:1fr}.ringGallery video{height:min(66dvh,510px)}}
+p b{color:var(--ink)}
+.article{padding:8px 0}
+.article>p{margin-bottom:16px}
+.n{font-size:28px;line-height:1.15;display:block;font-family:Georgia,serif;color:#bc6132;margin-bottom:15px}
+ul,ol{padding-left:21px;margin:8px 0 0}
+li{margin:5px 0}
+code{color:#354b34;background:#e8ede3;border-radius:5px;padding:1px 5px;font-size:14px;word-break:break-word}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}
+td,th{padding:13px 11px;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--quiet)}
+td:first-child{min-width:110px;color:var(--green);font-weight:600}
+.note{padding:13px 16px;background:#f5e9d8;color:#724529;border-radius:12px;margin-top:16px;font-size:14px}
+.cost{grid-template-columns:repeat(3,1fr);margin:18px 0}
+.cost label{display:block;font-size:14px;color:var(--quiet)}
+input{min-width:0;width:100%;border:1px solid var(--line);background:white;border-radius:10px;padding:8px 10px;display:block;margin-top:6px;color:var(--ink)}
+.stat{gap:16px;flex-wrap:wrap;justify-content:space-between;background:#ebefe6;padding:13px 16px;border-radius:10px}
+.stat strong{color:var(--green)}
+details summary{font-weight:620;cursor:pointer}
+details p{margin:12px 0}
+footer{font-size:13px;padding:16px 0 45px;color:#5e6d5d;border-top:1px solid var(--line)}
+@media(max-width:840px){.hero,.pair,.three{grid-template-columns:1fr}.hero{gap:22px}.viewer{height:58dvh}.frame{order:2}.cost{grid-template-columns:1fr 1fr}.box{padding:20px}.launch,nav{flex-wrap:wrap;gap:7px}.links{gap:10px}nav{padding:12px 0}nav div{gap:12px}.intro{font-size:15px}td,th{padding:12px 5px;font-size:13px}td:first-child{min-width:76px}h2{font-size:22px}}
+</style>
+</head>
+<body>
+<nav><div><img src="app/static/logo.svg" alt=""><strong>微动工坊</strong></div><div><a href="#ring">戒指动作</a><a href="#start">快速开始</a><a href="#looks">穿搭组图</a><a href="#cost">费用</a><a href="#open">开源方案</a></div></nav>
+<main>
+<section class="hero">
+<div class="frame"><div class="viewer">
+<video id="video" src="示例/同一张照片_四种动效.mp4" poster="示例/手持身体油.png" autoplay muted controls playsinline></video>
+<img id="source" src="示例/手持身体油.png" alt="身体油虚构商品示例的原始静帧" hidden>
+</div></div>
+<div><div class="eyebrow">商品摄影　/　静态照片转视频</div>
+<h1>一张照片，四种动效</h1>
+<p class="intro">先看瓶底的「50 mL」，再看拇指和瓶盖反光。源码版不包含模型，离线制作请从 <b>01 整图轻推</b> 开始。做细小珠串、透明饰品或规格特写，先试 01。</p>
+<div class="controls">
+<button data-media="同一张照片_四种动效" aria-pressed="true" data-note="左上为整图轻推，右上为分层横移，左下为手持微摆。右下是单次云端试验。前三条按三秒循环，四格对比和云端原片适合单次播放。">同屏对比</button>
+<button data-media="still" data-note="测试静帧由画境的 image-2.6 生成，实际返回 1086 × 1448。商品和印字用于演示，不代表真实品牌、商品规格或使用体验。">看原图</button>
+<button data-media="01_整图轻推" data-loop="yes" data-note="01　整张照片逐渐靠近再退回，不分离手和背景。适合小字、珠链、细毛发和透明边缘。">01 轻推</button>
+<button data-media="02_分层横移" data-loop="yes" data-note="02　瓶身和落叶以不同速度移动。背景越远，视差越明显。背景过于复杂时，仔细检查商品边缘是否露出重复纹理。">02 横移</button>
+<button data-media="03_手持微摆" data-loop="yes" data-note="03　手、袖口和商品作为一个整体绕估算的腕部位置小幅偏转。原来的字形和握姿较稳定，手指不会独立开合。">03 微摆</button>
+<button data-media="04_云端手腕动作_原片" data-note="04　注意约 2.8 至 3.8 秒时瓶底的容量数字。原本的 0 在部分帧中像 9。此片只用于观察手指与反光变化，保留了右下角 AI 生成标识。">04 云端</button>
+</div>
+<p id="shot">左上为整图轻推，右上为分层横移，左下为手持微摆。右下是单次云端试验。前三条按三秒循环，四格对比和云端原片适合单次播放。</p>
+<div class="links"><a href="示例/03_手持微摆.mp4">微摆高清 MP4</a><a href="示例/03_手持微摆.gif">循环 GIF</a><a href="示例/04_云端手腕动作_原片.mp4">云端原片</a><a href="示例/样片复现提示词.txt">样片提示词</a></div>
+</div></section>
+<section id="ring" class="box ringGallery">
+<video controls muted playsinline preload="metadata" aria-label="橙花戒指自然抬放七秒完整动作" src="示例/橙花戒指_自然抬放.mp4" poster="示例/橙花戒指_01_穿搭封面.png"></video>
+<div><div class="eyebrow">参考三　/　首饰动作</div><h2>举到唇边，停一下，再放下</h2>
+<p><b>先比较两条 6 秒短片。</b> 两条都有配乐。动作版从杯沿离开嘴唇切入手部和单品，避开握法变化的后段。纯图版只使用三张照片，在本机完成手持微摆和光影运镜。</p>
+<div class="links"><a href="示例/橙花戒指_动作成片.mp4">动作加特写</a><a href="示例/橙花戒指_三图成片.mp4">只用三张图</a><a href="示例/橙花戒指_动作成片.gif">动作版 GIF</a><a href="示例/橙花戒指_三图成片.gif">纯图版 GIF</a></div>
+<p>点播放看 7 秒完整动作。抬杯采用第二次试片，杯沿碰到下唇时取一帧，第三次只生成放杯动作。两段都正放。打开新旧对比，观察最后两秒的手腕、杯沿和嘴角。</p>
+<div class="links"><a href="示例/橙花戒指_窗边一口咖啡.mp4">11 秒穿搭配乐版</a><a href="示例/橙花戒指_自然抬放.mp4">7 秒完整动作</a><a href="示例/橙花戒指_自然抬放循环.mp4">4 秒循环</a><a href="示例/橙花戒指_自然抬放循环.gif">循环 GIF</a><a href="示例/橙花戒指_倒放与续拍对比.mp4">左旧右新</a></div>
+<p>本机微调速度和曝光，跟踪手指，用穿搭封面修复五瓣花和白珠，用手部近景补回绿色串珠。循环版末尾的光线、完整版的杯柄和握法仍会变化。配乐版中间两镜用静物与佩戴照做光影和运镜。</p>
+<div class="links"><a href="示例/橙花戒指_放杯修复前后.mp4">放大看戒指</a><a href="示例/橙花戒指_放杯首帧.jpg">续拍首帧</a><a href="示例/橙花戒指_第三次续拍_智谱原片.mp4">放杯原片</a><a href="示例/橙花戒指_放杯续拍提示词.txt">实测提示词与剪辑步骤</a></div>
+<p>在「动作参考 → 选帧续拍」中，可用已有视频离线试拼。多款按「款名_前段.mp4」和「款名_续拍.mp4」命名，再点「批量配对」。通用拼接只找接点、匹配色调并补帧。示例的首饰修复和首尾循环单独做了调整。</p>
+<details><summary>回看前两次生成</summary><div class="links"><a href="示例/橙花戒指_两次原片同步对比.mp4">低头与抬杯对比</a><a href="示例/橙花戒指_第二次抬杯_智谱原片.mp4">抬杯原片</a><a href="示例/橙花戒指_抬杯修复前后.mp4">花心放大</a><a href="示例/橙花戒指_抬杯循环_花心修复.gif">倒放循环 GIF</a><a href="示例/橙花戒指_窗边穿搭_剪辑版.mp4">首次配乐剪辑</a><a href="示例/橙花戒指_举杯动作_智谱原片.mp4">第一次原片</a><a href="示例/橙花戒指_花心跟踪修复.mp4">第一次修复版</a></div></details>
+<p>人物动作需要授权的示范视频。进入「动作参考」可以提取彩色动作和轮廓，再与商品照片一一配对。要准确展示链扣和珠数时，请保留手部实拍。</p>
+<div class="links"><a href="示例/橙花戒指_动作与轮廓.mp4">彩色动作与轮廓</a><a href="示例/橙花戒指_成片预览.jpg">穿搭三张图</a></div></div>
+</section>
+<section id="start" class="launch"><b>快速制作</b><div><p>安装 README 中的 Python 依赖后，在项目根目录双击 <strong>启动微动工坊.cmd</strong>，保留命令窗口。先点「用这组示例试做」，也可以直接拖入照片。</p><p>单张会试做 3 秒微动。三张同款照片可以排成一条 6 秒配乐短片。有举杯视频时，配两张照片即可。批量先试一条，选好效果再做其余的。点「我的成片」找回视频和 GIF。</p><p>快速制作在本机完成。若要从单张照片生成新的穿搭或人物动作，在成片页另选「做穿搭或人物动作」，确认上传和费用后才会提交。</p><p>已有大量手持照，也可把照片放入「待处理」，双击 <strong>一键批量导出.cmd</strong>。</p></div></section>
+<section class="article"><h2>实拍照片直接做微动</h2><div class="three">
+<div class="box"><span class="n">01</span><h3>导入与构图</h3><p>把 JPG、PNG、WebP 或已安装可选解码器的 HEIC 拖进「照片微动」。选 3:4 做图文配图，选 9:16 做竖屏视频。点原图中的商品调整裁切位置。若瓶盖快被裁掉，打开「保留构图，虚化补边」。</p></div>
+<div class="box"><span class="n">02</span><h3>选准手和商品</h3><p>点「选区」，绿色应覆盖商品、整只手和袖口。先拖前景范围，再补选手指、擦掉多余的叶子。点「动效」预览。局部边缘拖影时，把幅度调至 60% 或直接选「整图轻推」。</p></div>
+<div class="box"><span class="n">03</span><h3>先比较再放量</h3><p>第一次先用 480 或 720 档，勾选「一次导出三版」。定稿用 1080 档、3 秒、30 fps。每批会在「导出」新建文件夹，保留参数、结果清单和无声 MP4。需要聊天预览时再加 GIF。</p></div>
+</div><div class="note">720 档实测用了同一示例的 10 份不同编码或尺寸文件，导出 10 条 720 × 960、3 秒、24 fps 的手持微摆共用 25.77 秒。此项仅用于估算本机吞吐量，其他照片的分层成功率需要实测。</div></section>
+<section class="pair">
+<div class="box"><div class="eyebrow">参考一　/　批量组图</div><h2>固定人物和商品，切换镜头</h2>
+<p>用人物形象和商品细节作两类参考，依次展示局部穿搭、手部近景与单品静物。最后将生成图与实物对照。</p>
+<p><b>拍摄约束</b>可以写成一行。比如，右手中指根部戴一枚橙色半透明五瓣花戒，绿珠数量以实物为准。人物的发型和眼镜保持一致，场景统一使用窗边柔光。</p></div>
+<div class="box"><div class="eyebrow">参考二　/　手持实况</div><h2>一个物件，一点动作</h2>
+<p>瓶罐靠近镜头，树影压低背景干扰，袖口给手一个进入画面的方向。随手腕移动，反光和握姿会有细小变化。</p>
+<p>有实物可重拍时，保持正标朝前，手腕轻转一次，先停半秒再动。需要原生实况可直接开 <a href="https://support.apple.com/zh-cn/104966" target="_blank" rel="noopener noreferrer">iPhone 实况照片</a>。本工具交付 MP4 和可选 GIF，无法保证在平台显示 LIVE 标志。</p></div>
+</section>
+<section id="looks" class="box">
+<h2>批量做「局部穿搭 → 手部近景 → 单品静物」</h2>
+<ol>
+<li><b>准备每款一张干净商品照。</b> 选「穿搭组图」，可以再加一张共用的已授权成年人物图。没有商品照片时，花戒指模板只用于试概念。</li>
+<li><b>按文件名填资料。</b> 导入多个商品后点「下载商品表」，用表格软件填写并存成 CSV。保留图片文件名和扩展名。再点「导入商品表」。数量少时也可在网页逐件填写。</li>
+<li><b>生成本机计划。</b> 每款默认三张。人物与商品合成左右参考板，静物只用商品图。展开各镜头检查实际参考图与提示词。计划目录内有商品表、每镜头文字和参考图，可离线使用。</li>
+<li><b>需要云端出图时再提交。</b> 需在非离线模式下开启已配置的画境并点「检测画境」。默认只勾第一张。确认素材、提交数量及费用后，才会发送给 <code>AIS_IMAGE_BASE_URL</code> 的 <code>image-2.6</code>。单次最多勾 12 项，顺序执行。</li>
+<li><b>审核合格再点「加入微动」。</b> 检查手指数、握姿、颜色、比例、包装文字和规格。穿搭图可轻推，干净手持图可微摆。如果动作需要真实开盖、倾倒或挤压，优先补拍。</li>
+<li><b>要剪成一条短片，在任务结果中点「用这批组图剪成 6 秒」。</b> 已有素材可从「穿搭组图 → 批量剪成 6 秒」直接开始。单款逐个选文件，多款一起导入「款名_穿搭.jpg」「款名_近景.jpg」「款名_单品.jpg」。如有「款名_动作.mp4」，第一镜优先使用视频。可试听配乐、另存 GIF 和打包全部已完成款式。剪辑过程只在本机执行。</li>
+</ol>
+<p class="note">画境当前只接受一个参考图编号，拼成一张参考板可能误出分栏。建议先试一件。戒指封面用手部近景做了一次参考图生成，带参考图的批量提交只在本机模拟服务上验证。要独立输入两张参考图，可使用下方 FLUX.2 方案。</p>
+<div class="links"><a href="示例/组图模板.csv" download="组图模板.csv">下载商品表样例</a><a href="示例/样片复现提示词.txt">查看两次成功调用的提示词与输出参数</a></div>
+</section>
+<section id="cost" class="box">
+<h2>放量前，按账户单价估一次</h2>
+<p>已有实拍时，将「每款新生成的静图」设为 0。离线动作没有接口调用费用。画境实际单价和本次扣费未从接口得到，请查渠道账单。下方只算接口费，未计设备、电费或人工。</p>
+<div class="cost">
+<label>商品数<input type="number" min="0" step="1" value="10"></label>
+<label>每款新生成的静图（张）<input type="number" min="0" step="1" value="3"></label>
+<label>静图单价（元 / 张）<input type="number" min="0" step="0.01" placeholder="填你们实际单价"></label>
+<label>云端视频总数（条）<input type="number" min="0" step="1" value="0"></label>
+<label>云端视频单价（元 / 条）<input type="number" min="0" step="0.01" placeholder="确认免费才填 0"></label>
+<label>预计通过审核的成片（条）<input type="number" min="1" step="1" value="10"></label>
+</div>
+<div class="stat"><span id="units">30 张静图　/　0 条云端视频</span><strong id="price">填入渠道单价后计算</strong></div>
+<p style="margin-top:12px">若有重做，把重做次数算入生成量。累计用 <a href="https://docs.bigmodel.cn/cn/guide/models/free/cogvideox-flash" target="_blank" rel="noopener noreferrer">智谱 CogVideoX-Flash</a> 免费档试了身体油 1 条、戒指 3 条。最后一条用了上一条抬杯时的画面作为首帧。实际配额以个人账户为准。成片保留 AI 标识。不同服务的资料留存和使用规则需分别核对。</p>
+</section>
+<section class="box" id="open">
+<h2>先试本机，再决定是否下载大模型</h2>
+<table><thead><tr><th>用途</th><th>实现与来源</th><th>本次验证</th></tr></thead>
+<tbody>
+<tr><td>实拍转微动</td><td>分层效果需要另备 <a href="https://github.com/DepthAnything/Depth-Anything-V2" target="_blank" rel="noopener noreferrer">Depth Anything V2 Small</a> 的 INT8 ONNX 版本。采用 OpenCV 优化边缘、填补被遮挡的背景，再将前景和背景分别按深度投影，以 FFmpeg 编码。</td><td>已在本机 CPU 批量运行。Small 权重约 27 MB。整图轻推不依赖深度模型。</td></tr>
+<tr><td>双图组图</td><td>「开源工作流」中 01、02 为双参考图，03 为商品单图。基于 <a href="https://docs.comfy.org/zh/tutorials/flux/flux-2-klein" target="_blank" rel="noopener noreferrer">ComfyUI 的 FLUX.2 Klein 4B 蒸馏版</a>。<a href="https://github.com/black-forest-labs/flux2" target="_blank" rel="noopener noreferrer">作者将 4B 标为 Apache 2.0</a>。</td><td>已核对图结构、输入输出和连线。三份共用约 11.6 GB 模型，需另下，未做本机推理。</td></tr>
+<tr><td>生成新动作</td><td>04 为 <a href="https://docs.comfy.org/zh/tutorials/video/wan/wan2_2" target="_blank" rel="noopener noreferrer">Wan2.2 TI2V 5B</a>，已启用首帧，试片设置 480 × 640、73 帧、24 fps。参考 <a href="https://github.com/Wan-Video/Wan2.2" target="_blank" rel="noopener noreferrer">官方项目</a>。</td><td>已校验连线，模型总计约 16.9 GB，未做本机推理。可在合适的显卡机器上试。文件大小不等于显存需求。</td></tr>
+<tr><td>按视频做动作</td><td>05 <a href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_wan_animate2_distilled.json" target="_blank" rel="noopener noreferrer">Wan Animate 2 Distilled</a> 使用佩戴图与动作原片。06 <a href="https://docs.comfy.org/tutorials/video/wan/vace" target="_blank" rel="noopener noreferrer">Wan VACE 1.3B</a> 使用佩戴图与轮廓片。</td><td>已试本机提取轮廓、视频转码、批量配图和导出。模型需另备，未在本机跑推理。</td></tr>
+<tr><td>修花心细节</td><td>OpenCV 在短片中跟踪原图局部，把同一首饰的细节合回去。仅适合没有遮挡的小幅动作。</td><td>第一次原片 189 帧、第二次短版 111 帧均通过跟踪检查。仍需目视检查边缘和滑动。</td></tr>
+</tbody></table>
+<p class="note">离线启动时请选择整图轻推。ComfyUI 模板和模型相互独立，配套模型下载链接、放置目录及操作步骤见「开源工作流」内的说明。模型和软件许可分开核对。</p>
+</section>
+<section class="box">
+<h2>交付前再看这几项</h2>
+<details open><summary>动作与商品真实性</summary><p>在剪辑软件里将视频放大到 100%，逐帧查看瓶盖、瓶底小字、指尖与物体轮廓。把本机循环片连续复制三次，观察交界处有无跳动。前后景很接近时，程序可能自动改成轻推，详情见结果清单。云端片只是试验，实物的容量和功效必须以真实资料为准。</p></details>
+<details><summary>本地缓存与密钥</summary><p>网页只监听本机。导入会产生去除 EXIF 的图片副本，可用右上菜单清除。导出计划中的参考板、镜头清单以及已经写入画境的记录需分别管理。画境继续管理自己的 Key，本工具不要求复制密钥。发布前确认素材授权、真人肖像许可、AI 标识与平台要求。</p></details>
+<details><summary>遇到限流、断网或重复提交</summary><p>相同模型、提示词和参考文件会通过本机提交记录查询已有任务。未取得编号或任务失败时停止，不自动切到别的服务。先检查画境任务与账单，不要删除提交记录来反复试。手动重建计划时，保持参考图与提示词一致可复查已有任务。</p></details>
+<details><summary>实况照片能不能直接发布</summary><p>剪辑使用无声 H.264 MP4 即可。GIF 是低分辨率的循环预览文件。如果目标是相册里的实况照片，可用手机原生实况拍摄，也可以自行评估 <a href="https://apps.apple.com/us/app/intolive-live-wallpapers/id1061859052" target="_blank" rel="noopener noreferrer">intoLive</a> 等转换应用，注意应用内付费。发布前请用真机选取文件，检查草稿中的 LIVE 标记和实际播放状态。本次没有测试第三方手机转换或发布。</p></details>
+</section>
+</main>
+<footer>微动工坊　·　源码版　·　2026 年 12 月 22 日<br>页面中的演示媒体和静图均在本地，打开外部资料链接时才访问相应站点。</footer>
+</body></html>

@@ -1,0 +1,62 @@
+微动工坊  /  可选的 ComfyUI 方案
+
+日常试错首选
+双击上一级的「启动微动工坊.cmd」。本机分层动效已经包含 Small 深度模型，无需 ComfyUI。
+以下工作流留给有合适显卡或现成 ComfyUI 工作站的同事。需要另外准备 ComfyUI 和相应模型。
+交付前检查过 JSON、图像输入启用状态、所有节点与连线。没有在本机加载 FLUX 或 Wan 验证推理。
+本目录 JSON 为 ComfyUI 前端工作流。需要 API 格式时，在「动作参考」内为 05 或 06 导出任务包。
+
+需要跟随一条动作视频时，从 05 或 06 开始
+
+先看同目录「动作参考使用说明.md」。05 为 Wan Animate 2 Distilled，06 为 Wan VACE 1.3B。
+进入工坊「动作参考 → 准备动作包」，选择佩戴图与实拍动作，点「本机导出动作参考包」。
+直接在此目录运行 05 时手动选一张图和一段彩色动作视频，06 选一张图和工坊提取的黑底白线视频。
+原始参考动作和两套模型输入片均不同于最终成片。目标机需另备权重和可用的 ComfyUI。
+
+一　生成穿搭组图
+
+1. 更新到能加载原生 FLUX.2 Klein 节点和子图的 ComfyUI。将 01 文件拖到画布。
+2. 在「图 1」上传已获授权的成年人物图，优先使用 3:4。在「图 2」上传清晰的商品图。
+   双参考图工作流直接分别接收两张照片，不使用画境的拼板。输出构图比例跟随图 1。
+3. 提示词示例为橙色五瓣花戒指。请替换商品名称、材质、颜色、数量、佩戴位置与场景。
+   先跑一张并与原图并排核对。种子固定仅方便比较，不承诺保持商品细节一致。
+4. 02 也用同一对输入，画面拉近看手指。03 只需商品图，不使用人物参考。
+5. 审核选图后，可拖回微动工坊，或者在 04 的图像节点选择该文件。
+
+01 至 03 共用三份文件。官方模板标注共约 11.6 GB。
+ComfyUI/models/diffusion_models/flux-2-klein-4b-fp8.safetensors
+ComfyUI/models/text_encoders/qwen_3_4b.safetensors
+ComfyUI/models/vae/flux2-vae.safetensors
+
+下载路径写在每份工作流的说明节点。以作者的官方模型页面和实际文件名为准。
+https://docs.comfy.org/zh/tutorials/flux/flux-2-klein
+https://github.com/black-forest-labs/flux2
+https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_flux2_klein_image_edit_4b_distilled.json
+
+二　从一张商品实拍生成短片
+
+1. 拖入 04 文件。首帧输入已经启用，请手动选择「示例/手持身体油.png」或你们的 3:4 照片。
+2. 首次只跑一段。当前设置为 480 × 640、73 帧、24 fps、固定种子，约 3.04 秒。
+   这是为小规模比较设置的试样尺寸。若自用版本对尺寸有其他要求，按对应模板提示调整。
+3. 正向提示只描述一次轻转。一次只改一个变量，先改动作幅度，再改种子。
+4. 逐帧核对肩部轮廓、手指、品牌和容量。任何一处变字都不能作为真实规格使用。
+5. 生成帧一般不会自动首尾衔接。剪辑建议选动作完整的一小段正放，保留必要标识。
+
+04 需要三份文件，官方模板标注共约 16.9 GB。
+ComfyUI/models/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors
+ComfyUI/models/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors
+ComfyUI/models/vae/wan2.2_vae.safetensors
+
+https://docs.comfy.org/zh/tutorials/video/wan/wan2_2
+https://github.com/Wan-Video/Wan2.2
+https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_wan2_2_5B_ti2v.json
+
+显存说明
+官方仓库的 5B 单卡命令示例标注至少 24 GB 显存。ComfyUI 文档另给出了原生卸载下适配 8 GB 显存的预期。
+两者运行方式不同，均无法保证在具体硬件上的速度和可用性。共享内存不宜直接等同于独立显存。
+本次试验机是 Intel 集成显卡，验证了本机 CPU 微动、局部跟踪与已获准的身体油和戒指单图试片。
+
+改动说明
+原始 Comfy Org 工作流使用 MIT 许可，随包保留原许可。01 至 03 分离单图和双图分支，
+重排输入输出并替换测试题材、提示词和种子。04 启用图像输入并按商品试样调整画幅、帧数与正负提示词。
+这里只附工作流 JSON。模型权重、编码器、VAE 和 ComfyUI 软件各自适用原作者许可。

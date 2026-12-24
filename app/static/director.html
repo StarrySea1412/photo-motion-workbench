@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="local" content="__LOCAL_TOKEN__">
+<title>交给 Codex · 微动工坊</title>
+<link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/director.css">
+<script defer src="/director.js"></script>
+</head>
+<body>
+<header>
+<div class="bar">
+<a class="brand" href="/?tab=quick"><img src="/logo.svg" width="30" height="30" alt="">微动工坊</a><span class="slash">/</span><b class="here">交给 Codex</b>
+<nav><a id="home" href="/?tab=quick"><i data-i="back"></i>快速制作</a><button id="history"><i data-i="history"></i>制作记录<span id="number" hidden></span></button><button id="new" hidden><i data-i="plus"></i>新任务</button></nav>
+</div>
+</header>
+<main>
+<div id="newView" class="layout">
+<section id="inputs">
+<h1>你选素材，<em>我来剪。</em></h1>
+<p class="intro">把照片交给 Codex 看，按你的要求选镜头、剪片，再核对细节。</p>
+<div class="row line"><b>商品照片</b><button id="example" class="link">用橙花戒指试试 <i data-i="arrow"></i></button></div>
+<input hidden id="photos" type="file" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.avif,.bmp,.tif,.tiff" multiple>
+<button id="choose" class="drop">
+<i data-i="image"></i><span><b>选择照片或拖到这里</b><small>支持 JPG、PNG、HEIC 等，最多 120 张</small></span><i class="plus" data-i="plus"></i>
+</button>
+<div id="assets" hidden><div id="thumbs"></div><div class="row"><span id="amount"></span><button class="link" id="more">再选照片</button><button class="link" id="resetFiles">清空</button></div></div>
+<div class="extra">
+<div><input hidden id="refInput" type="file" accept=".mp4,.m4v,.mov">
+<button class="slot" id="ref"><i data-i="film"></i><span><b>参考视频 <small>选填</small></b><small id="refName">只看拍法，不入剪</small></span><i data-i="plus"></i></button></div>
+<div><input hidden id="clipInput" type="file" accept=".mp4,.m4v,.mov">
+<button class="slot" id="clip"><i data-i="play"></i><span><b>可用动作 <small>选填</small></b><small id="clipName">剪进成片的自有视频</small></span><i data-i="plus"></i></button></div>
+</div>
+<p class="fine" id="videoHint">MP4、MOV、M4V 每段最长 12 秒，长边最多 2048 像素，合计 160 MB 内。</p>
+<div class="row line brief"><label for="notes">想怎么拍？</label><small>选填</small></div>
+<textarea id="notes" maxlength="900" rows="2" placeholder="比如，先让人看到戒指，再切到端起咖啡杯的手，花心始终只有一颗白珠。"></textarea>
+<div class="row grouping" id="grouping" hidden><label for="group">出片方式</label><select id="group"><option value="all">同一款，合成一条</option><option value="each">每张各做一条</option><option value="three">每三张一条，按顺序分组</option></select></div>
+<div class="checks"><label><input type="checkbox" checked id="music">配乐</label><label><input type="checkbox" id="mark">标注 AI 生成</label><label id="newCover"><input type="checkbox" id="generate">用 Codex 补穿搭图</label></div>
+<p id="imageHint" class="warn" hidden></p>
+<p id="groupsHint" class="fine" hidden></p>
+<p id="counter" class="fine"></p>
+<button class="main" id="create"><span>准备任务单</span><i data-i="arrow"></i></button>
+<p class="privacy"><i data-i="lock"></i><span>任务先保存在本机。发到 Codex 后，它会读取所选素材。无需另填密钥。</span></p>
+</section>
+<aside id="preview">
+<div class="screen">
+<video id="show" playsinline preload="metadata" controls muted loop src="/sample/director-film" poster="/sample/ring-cover" aria-label="橙花落在杯沿，六秒样片"></video>
+<div class="tag"><i></i>成片示例 · 6 秒</div>
+</div>
+<div class="caption"><div><strong>橙花落在杯沿</strong><small>2 张照片 · 1 段已有动作</small></div><button id="see" class="link">看我是怎么剪的 <i data-i="arrow"></i></button></div>
+<div class="caption"><a href="/showcase" class="link">看两条成片、修复对照与批量流程 ↗</a></div>
+</aside>
+</div>
+<section id="ticket" hidden>
+<div class="breadcrumb"><button class="link" id="back"><i data-i="back"></i>返回选材</button><span id="key"></span><span id="phase"></span><button class="compareLink" id="compare" hidden><i data-i="film"></i>同屏对比</button></div>
+<div class="layout task">
+<div id="work">
+<h1 id="title"></h1>
+<p id="summary" class="intro"></p>
+<div id="caseThumbs"></div>
+<div id="sourceJob" hidden></div>
+<div id="groupSelect" hidden><label for="item">查看组别</label><select id="item"></select></div>
+<p id="request"></p>
+<div id="handoff" hidden>
+<h2 id="sendTitle">把任务发给 Codex</h2>
+<p id="sendInfo"></p>
+<div class="actions"><button class="main" id="copy"><i data-i="copy"></i>复制给当前对话</button><a class="second" id="launch" rel="noreferrer">打开 Codex 新对话 <i data-i="external"></i></a></div>
+<details id="manual"><summary>查看要发送的内容</summary><textarea id="prompt" readonly rows="5"></textarea></details>
+<p class="fine" id="deliveryInfo">两种方式选一种，在对话里发送即可。此页会自动显示进度和结果。</p>
+</div>
+<div id="analysis"></div>
+<div class="actions" id="deliver"></div>
+<div class="actions sub"><button class="link" id="again" hidden><i data-i="plus"></i>再剪一版</button><button class="link" id="open"><i data-i="folder"></i>打开本机目录</button><button class="link" id="refresh"><i data-i="refresh"></i>刷新状态</button></div>
+</div>
+<aside id="result"><div id="viewer"></div><div id="files"></div></aside>
+</div>
+</section>
+<div id="message" hidden role="alert"></div>
+</main>
+<dialog id="compareBox" aria-labelledby="compareTitle">
+<div class="row"><h2 id="compareTitle">同屏对比</h2><button id="exitCompare" aria-label="关闭对比"><i data-i="close"></i></button></div>
+<div class="row compareControls">
+<div role="group" aria-label="切换素材和成片"><button id="asFilm" aria-pressed="true">成片</button><button id="asPhoto" aria-pressed="false">原图</button></div>
+<span id="compareHint"></span><button id="togglePlay">暂停</button>
+</div>
+<div id="compareGrid"></div>
+<div class="row compareBottom"><span>点画面看单条和分镜</span><div id="comparePages" hidden><button id="prevPage">上页</button><span id="pageNo"></span><button id="nextPage">下页</button></div></div>
+</dialog>
+<dialog id="recut">
+<div class="row"><h2>再剪一版</h2><button id="cancelRecut" aria-label="关闭重剪"><i data-i="close"></i></button></div>
+<p class="fine" id="recutHint"></p>
+<label for="changes">这一版想怎么改？</label>
+<textarea id="changes" maxlength="900" rows="4" placeholder="比如，第一镜先看手上的戒指，放杯的动作再多留半秒。"></textarea>
+<p id="recutError" role="alert" class="warn" hidden></p>
+<button id="copyJob" class="main">准备新任务单 <i data-i="arrow"></i></button>
+</dialog>
+<dialog id="records"><div class="row"><h2>制作记录</h2><button id="close" aria-label="关闭"><i data-i="close"></i></button></div><p class="fine">任务单和结果保存在本机导出目录，关闭页面后可继续查看。</p><div id="list"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>微动工坊 · 商品短片</title>
+<link rel="stylesheet" href="/showcase.css">
+</head><body>
+<header><div class="mast">
+  <a class="brand" href="#ring" aria-label="微动工坊，返回成片"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/><path d="M7 18q4 0 5-6t4 4 4 3 5-5" stroke="#f9f7f0" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>微动工坊</a>
+  <nav aria-label="演示内容"><button data-mode="work" aria-pressed="true">成片</button><button data-mode="review">同帧对照</button><button data-mode="process">批量流程</button></nav>
+  <a id="download" class="save" download>保存成片 <span>↓</span></a>
+</div></header>
+<main>
+ <section class="story" id="story">
+  <div class="text">
+    <div id="switch" class="switch" aria-label="选择样例"><button data-pick="0" aria-pressed="true">橙花戒指</button><button data-pick="1">身体油</button></div>
+    <div class="serial" id="serial"></div>
+    <h1 id="title"></h1>
+    <p id="desc" class="desc"></p>
+    <div class="buttons">
+      <button id="play" class="go"><span aria-hidden="true">▶</span><span id="playText">播放成片</span></button>
+      <button id="original" class="plain" aria-pressed="false">查看原图</button>
+    </div>
+    <div id="library">
+       <h2 id="moments">镜头一览</h2>
+       <div class="shots" id="shots"></div>
+    </div>
+    <div id="evidence" hidden><h2 id="dataHead"></h2><p id="finding"></p></div>
+    <div id="actions" hidden><a href="/?tab=action&amp;clip=kit">制作自己的动作包 ↗</a></div>
+  </div>
+  <div class="visual">
+   <div class="media" id="media">
+     <video id="film" playsinline preload="metadata" controls aria-label="虚构商品示例视频"></video>
+     <img id="picture" hidden alt="静态输入照片">
+     <div id="error" hidden>当前播放器无法播放。可使用右上角保存视频。</div>
+   </div>
+   <div class="under"><span id="legend"></span><span id="time"></span></div>
+  </div>
+ </section>
+ <aside id="pair" hidden><img id="grid" alt="示例佩戴图及动作首帧、中段与尾帧"><div><h2>动作包中有什么？</h2><p>一张佩戴图、一段举杯示范和对应轮廓。两份工作流使用同一张图，配对清单记录参考片、帧率和文件校验值。</p><p>这次只验证了输入准备。动作片来自以前的智谱试片，尚未用 Wan 生成。</p></div></aside>
+</main>
+<footer><div>虚构商品 · AI 生成素材 · 本机剪辑与复核</div><div id="liveLinks"><a href="/director">交给 Codex 剪辑 ↗</a><a href="/?tab=quick">进入工坊 ↗</a></div><span id="offline" hidden>离线演示 · 媒体已内嵌</span></footer>
+<script id="embedded" type="application/json">{}</script>
+<script src="/showcase.js"></script>
+</body></html>

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="local" content="__LOCAL_TOKEN__">
+<meta name="layered" content="__LAYERED__">
+<title>微动工坊 · 商品照片工作台</title>
+<link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/quick.css">
+<script defer src="/ui.js"></script><script defer src="/reels.js"></script><script defer src="/quick.js"></script></head>
+<body class="quickHome">
+<header>
+<div class="brand"><img src="/logo.svg" alt=""><b>微动工坊</b></div>
+<nav id="tabs" aria-label="工作模式"><button data-tab="quick"><i data-i="spark"></i>快速制作</button><button data-tab="motion"><i data-i="film"></i>照片微动</button><button data-tab="shoot"><i data-i="layers"></i>穿搭组图</button><button data-tab="action"><i data-i="play"></i>动作参考</button><button data-tab="compare"><i data-i="grid"></i>效果对比</button></nav>
+<div id="qTools"><a class="lineEntry" href="/director" target="_blank" rel="noopener"><i data-i="spark"></i>交给 Codex</a><button id="qOutput"><i data-i="folder"></i>我的成片</button><button id="qPro">专业工具<i data-i="next"></i></button></div>
+<div class="sys"><span class="local"><em></em>本机运行</span><button class="circle" id="menuBtn" title="菜单与帮助" aria-label="菜单与帮助"><i data-i="menu"></i></button>
+<div id="menu" hidden>
+<a class="lineEntry" href="/showcase">成片与批量演示 ↗</a>
+<a class="lineEntry" href="/director" target="_blank" rel="noopener"><i data-i="spark"></i>交给 Codex</a>
+<button id="readGuide"><i data-i="film"></i>示例与使用说明</button>
+<button data-folder="out"><i data-i="folder"></i>打开导出目录</button>
+<button data-folder="workflow"><i data-i="layers"></i>ComfyUI 工作流</button>
+<button id="showStudio"><i data-i="link"></i>检查画境连接</button>
+<button id="history"><i data-i="clock"></i>本次任务记录</button>
+<button id="clearCache"><i data-i="trash"></i>清除本机照片缓存</button>
+<button id="quit"><i data-i="power"></i>退出工坊</button></div></div>
+</header>
+<main>
+<section id="quick" class="view" aria-label="快速制作">
+<div id="qBody">
+<input id="qFiles" type="file" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.avif,.tiff,.tif,.bmp,.mp4,.mov,.m4v" multiple hidden>
+<div id="qWelcome">
+<h1>让商品照<span>动起来<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4 17 10 4m5 19L30 9m-8 23 14-4" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span></h1>
+<p class="qLead">一张照片做循环动图，三张照片剪成配乐短片。</p>
+<button id="qDrop">
+<span><i data-i="upload"></i>选择照片或视频</span>
+<b>拖进一张直接试做，多张可以先排顺序</b>
+<small>支持粘贴照片，也可多选 JPG、HEIC、MP4 等</small>
+</button>
+<div class="qExamples">
+<div class="row"><h2>先看效果</h2><button id="qTry">用这组示例试做<i data-i="next"></i></button></div>
+<div id="qExamples" role="group" aria-label="切换样片">
+<button data-example="single"><img src="/sample/photo" alt=""><b>单张微动</b><small>1 张照片</small></button>
+<button data-example="photos" aria-pressed="true"><img src="/sample/ring-still" alt=""><b>组图短片</b><small>3 张照片</small></button>
+<button data-example="motion"><img src="/sample/ring-cover" alt=""><b>人物动作</b><small>1 段视频 + 2 张图</small></button>
+</div>
+<p id="qHint"></p>
+</div>
+</div>
+<div id="qWork" hidden></div>
+<p id="qIssue" role="alert" hidden></p>
+<p class="qSafe"><i data-i="shield"></i>只在本机制作，不上传素材，不消耗额度</p>
+</div>
+<div id="qStage">
+<div id="qScreen">
+<video id="qFilm" poster="/sample/ring-cover" playsinline loop muted preload="metadata" aria-label="快速制作预览"></video>
+<img id="qPhoto" hidden alt="所选照片">
+<span id="qBadge">示例 · 6 秒</span>
+<button id="qOriginal" hidden aria-pressed="false">看原图</button>
+<div id="qCurtain" hidden><div class="spinner"></div><span id="qStep" role="status"></span><progress id="qMeter" max="1"></progress></div>
+<button id="qCenter" aria-label="继续播放" hidden><i data-i="play"></i></button>
+</div>
+<div id="qPlayer">
+<button id="qToggle" aria-label="播放预览"><i data-i="play"></i></button>
+<input id="qSeek" type="range" min="0" max="6" step="0.01" value="0" aria-label="播放位置">
+<span id="qTime">0:00 / 0:06</span>
+<button id="qSound" aria-label="听配乐"></button><button id="qFull" aria-label="全屏播放" title="全屏播放"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></svg></button>
+</div>
+<p id="qPlayerNote" hidden></p>
+</div>
+</section>
+<section id="motion" class="view" hidden>
+<aside class="side listPanel">
+<div class="row"><h2>素材 <small id="num">0</small></h2><button class="link" id="clear">移除全部</button></div>
+<button class="drop" id="drop"><span class="addicon"><i data-i="upload"></i></span><b>导入照片</b><span>点击或拖入多张照片</span><small>JPG · PNG · HEIC · WebP</small></button>
+<input hidden id="files" type="file" multiple accept="image/*,.heic,.heif">
+<div class="row twin"><button class="quiet" id="scan"><i data-i="folder"></i>读待处理</button><button class="quiet" id="demo"><i data-i="spark"></i>用示例</button></div>
+<div id="photoList"></div>
+<div class="listFoot"><i data-i="shield"></i><div><b>仅在本机处理</b><p>可直接导入手机实拍。点击云端提交并确认后才会上传。</p></div></div>
+</aside>
+<div class="stage">
+<div class="stageTop row"><strong id="title">手持身体油</strong>
+<div class="seg" id="views"><button data-view="photo">原图</button><button data-view="mask">选区</button><button class="on" data-view="motion">动效</button></div></div>
+<div id="art">
+<div class="mediaWrap" id="frame">
+<video id="player" src="/sample/wrist" poster="/sample/photo" preload="metadata" muted loop playsinline></video>
+<img id="still" alt="当前照片" hidden>
+<canvas id="paint" hidden></canvas>
+<div id="badge">示例 · 手持微摆</div>
+<button id="play" class="glass" aria-label="播放或暂停"><i data-i="pause"></i></button>
+<div class="veil" id="working" hidden><div class="spinner"></div><span>正在分析前后景</span></div>
+</div>
+</div>
+<div class="under">
+<div id="sampleTools" class="row"><span id="mediaSpec">1080 × 1440　3 秒　30 fps</span><button class="ghost" id="refresh"><i data-i="redo"></i>更新预览</button></div>
+<div id="photoTools" hidden><div class="row"><span>点击照片设置裁切中心</span><button class="link" id="resetFocus">焦点居中</button></div></div>
+<div id="maskTools" hidden><div class="row"><div class="seg" id="brush"><button data-brush="add" class="on">＋ 补选</button><button data-brush="erase">－ 擦除</button></div>
+<label>笔刷 <input type="range" id="brushSize" min="1" max="12" value="3"></label>
+<button class="link" id="undo">撤销</button><button class="link" id="resetMask">自动</button></div>
+<div class="row threshold"><label for="level">前景范围</label><input type="range" min="1" max="99" step="1" id="level"><span id="levelN">自动</span></div></div>
+<p id="tip">绿色选区应同时覆盖手、袖口和商品。边缘复杂时可改用整图轻推。</p>
+</div>
+</div>
+<aside class="side controls">
+<div class="row"><h2>动作</h2><label class="mini"><input type="checkbox" id="all">一次导出三版</label></div>
+<div id="modes">
+<button class="motion on" data-mode="wrist"><span class="mark"><i data-i="wrist"></i></span><span><b>手持微摆</b><small>手和商品一起轻转</small></span><span class="radio"></span></button>
+<button class="motion" data-mode="slide"><span class="mark"><i data-i="slide"></i></span><span><b>分层横移</b><small>前后景有轻微视差</small></span><span class="radio"></span></button>
+<button class="motion" data-mode="push"><span class="mark"><i data-i="push"></i></span><span><b>整图轻推</b><small>适合小字、透明或细碎边缘</small></span><span class="radio"></span></button>
+</div>
+<div class="params" id="params">
+<div class="row"><b>画幅</b><span class="hint" id="pixels">1080 × 1440</span></div>
+<div class="seg stretch" id="aspect"><button class="on" data-v="3:4">3:4</button><button data-v="9:16">9:16</button><button data-v="1:1">1:1</button><button data-v="16:9">16:9</button><button data-v="original">原图</button></div>
+<div class="row"><label for="duration">时长</label><input id="duration" type="range" min="2" max="8" step=".5" value="3"><output id="sec">3 秒</output></div>
+<div class="row"><label for="strength">幅度</label><input id="strength" type="range" min="25" max="150" step="5" value="100"><output id="amt">100%</output></div>
+<div class="row"><b>清晰度</b><div class="seg" id="width"><button data-v="480">480</button><button data-v="720">720</button><button class="on" data-v="1080">1080</button></div></div>
+<div class="row"><label><input type="checkbox" id="loop" checked>循环衔接</label><label><input type="checkbox" id="gif">另存 GIF</label></div>
+<details><summary>构图、帧率与固定文案</summary>
+<div class="row"><label><input type="checkbox" id="fit">保留构图，虚化补边</label><select id="fps" aria-label="帧率"><option>24 fps</option><option selected>30 fps</option></select></div>
+<textarea id="caption" maxlength="80" placeholder="可选，左上角叠字，每行最多 28 字" rows="2"></textarea></details>
+</div>
+<div class="actions"><button class="primary" id="render"><i data-i="export"></i><span id="exportText">导出示例 MP4</span></button>
+<button class="bare" id="cloud"><i data-i="cloud"></i>用智谱试一条 AI 动作 <i data-i="next"></i></button></div>
+</aside>
+</section>
+<section id="shoot" class="view" hidden>
+<div class="smallHead"><div><h1>穿搭组图</h1><p>一件商品，三种构图。点照片看大图，或在下方制作自己的组图。</p></div><div class="buttonRow"><button id="shootReels" class="primary"><i data-i="film"></i>批量剪成 6 秒</button><button id="checkStudio" class="ghost"><i data-i="link"></i>检测画境</button></div></div>
+<details class="shootDemo" open>
+<summary><span>橙花串珠戒指</span><small>画境 image-2.6 生成示例</small></summary>
+<div class="shootGrid" id="shootGrid">
+<button data-shot="ring-cover" aria-label="放大穿搭封面"><img src="/sample/ring-cover" alt="奶白针织衫与橙花戒指，手端白瓷杯" width="1086" height="1448" loading="lazy"><span><small>01</small>穿搭封面</span></button>
+<button data-shot="ring-hand" aria-label="放大手部近景"><img src="/sample/ring-hand" alt="中指上一枚五瓣橙花串珠戒指的近景" width="618" height="824" loading="lazy"><span><small>02</small>手部近景</span></button>
+<button data-shot="ring-still" aria-label="放大单品静物"><img src="/sample/ring-still" alt="白瓷碟上的橙花戒指和透明绿色珠圈" width="618" height="824" loading="lazy"><span><small>03</small>单品静物</span></button>
+</div>
+<div class="shootFoot"><p>从这张封面开始，先拍抬杯，再用举到唇边的一帧续拍放杯。</p><div class="buttonRow"><a href="/sample/ring-series" download="橙花戒指_成片预览.jpg">保存组图</a><button id="ringFilm" class="ghost"><i data-i="play"></i>看人物动作</button><button id="ringToMotion" class="ghost"><i data-i="film"></i>三张一起做微动</button></div></div>
+</details>
+<div class="cards">
+<div class="card">
+<div class="row"><h2>1　选择素材</h2><button class="link" id="resetProducts">清空</button></div>
+<label class="label">共用人物图 <small>可选</small></label>
+<button class="drop compact" id="modelDrop"><i data-i="person"></i><span>导入已授权的人物图</span></button><input hidden id="modelFile" type="file" accept="image/*,.heic,.heif">
+<div id="modelPhoto"></div>
+<label class="label">商品照片 <small>每款一张，可多选</small></label>
+<button class="drop compact" id="prodDrop"><i data-i="upload"></i><span>点击或拖入多件商品</span></button><input hidden id="products" type="file" multiple accept="image/*,.heic,.heif">
+<div class="twin row"><button id="usePhotos" class="quiet">从照片微动导入</button><button id="loadProduct" class="quiet">用身体油示例</button></div>
+<div id="productList"></div>
+<div class="row twin"><button class="quiet" id="saveTable">下载商品表</button><button class="quiet" id="loadTable">导入商品表</button></div>
+<input type="file" accept=".csv,text/csv" hidden id="csvFile">
+<p class="help">先添加商品图，再下载 CSV 填好资料。导入时按图片文件名匹配。</p>
+<p class="help">没有商品图也能做概念草图。要核对真实商品，请导入清晰的正面照。人物图只会用于穿搭和近景。</p>
+</div>
+<div class="card">
+<div class="row"><h2>2　填写商品资料</h2><select id="preset"><option value="ring">花戒指模板</option><option value="oil">身体油模板</option><option value="custom">自定义</option></select></div>
+<div id="itemCount"></div>
+<label class="field">商品名称<input id="productName" type="text" maxlength="55" placeholder="如 橙花串珠戒指"></label>
+<label class="field">固定商品特征<textarea id="feature" rows="3" maxlength="600" placeholder="颜色、材质、零件数、尺寸、商标及包装字样"></textarea></label>
+<label class="field">怎么拿或佩戴<textarea id="place" rows="2" maxlength="600" placeholder="指定左右手、佩戴位置与动作"></textarea></label>
+<label class="field">场景与光线<textarea id="scene" rows="3" maxlength="600" placeholder="背景、穿搭、机位和光线"></textarea></label>
+<label class="field">补充要求 <small>可选</small><textarea id="extra" rows="2" maxlength="600" placeholder="例如 保持镜框和发型一致"></textarea></label>
+<button id="applyScene" class="link">将场景和光线应用到全部商品</button>
+</div>
+<div class="card">
+<h2>3　确定拍摄清单</h2>
+<div id="angles">
+<label><input type="checkbox" value="cover" checked><span><b>局部穿搭</b><small>让人看懂整体搭配，适合封面</small></span></label>
+<label><input type="checkbox" value="detail" checked><span><b>手部近景</b><small>检查佩戴位置、手指和商品细节</small></span></label>
+<label><input type="checkbox" value="still" checked><span><b>单品静物</b><small>只参考商品，保留材质与比例</small></span></label>
+</div>
+<div class="callout"><b>画境 · image-2.6</b><p>有两张参考图时，工具在本机合成左右参考板。生成前可检查每个镜头，也可只导出提示词。</p><p>提交画境才使用现有渠道，可能扣费。建议先试一张，再逐步放量。</p></div>
+<div class="row tally"><b id="tally">1 款 · 3 张</b><small>计划免费</small></div>
+<button class="primary" id="plan"><i data-i="layers"></i>生成本机计划</button>
+<button class="bare" id="replan" hidden>查看上次计划</button>
+</div>
+</div>
+</section>
+<section id="action" class="view" hidden>
+<div class="smallHead"><div><h1>动作参考</h1><p>从一张穿搭照开始，看抬杯、停留和放下的完整动作。</p></div>
+<div class="seg" id="actionSteps"><button class="on" id="openSamples">看生成效果</button><button id="openNext">选帧续拍</button><button id="openRepair">局部修复</button><button id="openKit">准备动作包</button></div></div>
+<div class="actionGrid">
+<div class="actionViewer">
+<div id="quickViews" role="group" aria-label="快速切片"><button data-quick="six">6 秒动作</button><button data-quick="photos">6 秒纯图</button><button data-quick="story">11 秒配乐</button><button data-quick="natural">7 秒完整</button><button data-quick="flow">4 秒循环</button><button data-quick="vs">左右对比</button></div>
+<div class="actionScreen">
+<video id="actionFilm" poster="/sample/ring-cover" controls muted playsinline preload="metadata" aria-label="动作视频播放器"></video>
+<img hidden id="actionPhoto" alt="佩戴图或动作抽帧">
+<canvas id="focusPhoto" hidden aria-label="点击照片选择首饰中心" tabindex="0"></canvas>
+</div>
+<div class="row takeMeta"><div><b id="takeTitle">橙花戒指 · 自然抬放</b><small id="takeSpec"></small></div><div class="soundSave"><button id="takeSound" class="link" hidden>听配乐</button><a href="/sample/ring-natural" download id="saveTake">保存视频</a></div></div>
+</div>
+<aside class="card takeCard" id="actionSamples">
+<div class="row"><h2>橙花串珠戒指</h2><button id="liftPrompt" class="link">两段提示词</button><button id="originalWear" class="link">看原始封面</button></div>
+<div id="takeList">
+<button data-take="six"><i data-i="film"></i><span>动作加特写<small>6 秒 · 一条短片和两张图</small></span></button>
+<button data-take="photos"><i data-i="layers"></i><span>只用三张图<small>6 秒 · 本机微动和配乐</small></span></button>
+<button data-take="natural" class="on"><i data-i="play"></i><span>自然抬放<small>7 秒 · 完整动作</small></span></button>
+<button data-take="flow"><i data-i="redo"></i><span>正向循环<small>4 秒 · MP4 和 GIF</small></span></button>
+<button data-take="story"><i data-i="film"></i><span>窗边一口咖啡<small>11 秒 · 四镜头配乐版</small></span></button>
+<button data-take="vs"><i data-i="slide"></i><span>新旧对比<small>左边倒放，右边续拍</small></span></button>
+<details id="olderTakes"><summary>其他版本、穿搭剪辑和动作素材</summary><div>
+<button data-take="round2"><i data-i="cloud"></i><span>抬杯原片<small>5.1 秒 · 第二次生成</small></span></button>
+<button data-take="lower"><i data-i="cloud"></i><span>放杯原片<small>5.1 秒 · 第三次生成</small></span></button>
+<button data-take="duo"><i data-i="slide"></i><span>两次原片对比<small>左边低头，右边抬杯</small></span></button>
+<button data-take="lift"><i data-i="spark"></i><span>抬杯修复版<small>3 秒 · 保留花瓣和白珠</small></span></button>
+<button data-take="macro"><i data-i="grid"></i><span>花心修复前后<small>放大看同一帧</small></span></button>
+<button data-take="loop"><i data-i="redo"></i><span>修复版循环<small>4 秒 · 后半段倒放</small></span></button>
+<button data-take="trim"><i data-i="film"></i><span>抬杯短版<small>3 秒 · 未修复</small></span></button>
+<button data-take="return"><i data-i="redo"></i><span>原画面循环<small>4 秒 · 未修复</small></span></button>
+<button data-take="fix"><i data-i="play"></i><span>第一次 · 修复<small>5.1 秒 · 已跟踪修复花心</small></span></button>
+<button data-take="edit"><i data-i="film"></i><span>穿搭剪辑<small>8.6 秒 · 字幕与配乐</small></span></button>
+<button data-take="sip"><i data-i="cloud"></i><span>第一次 · 低头<small>5.1 秒 · 智谱原片</small></span></button>
+<button data-take="compare"><i data-i="grid"></i><span>花心放大对比<small>左右同一帧</small></span></button>
+<button data-take="guide"><i data-i="wrist"></i><span>动作与轮廓<small>查看开源模型的输入</small></span></button>
+<button data-take="film"><i data-i="slide"></i><span>上一版运镜<small>8 秒 · 静态握姿</small></span></button>
+</div></details>
+</div>
+<div class="takeInfo" aria-live="polite"><b id="takeName"></b><p id="takeNote"></p></div>
+<div class="row smallLinks"><a id="saveTakeGif" href="/sample/ring-naturalgif" download="橙花戒指_自然抬放.gif">保存 7 秒 GIF</a><button class="link" id="bandCompare">放大看戒指</button><button class="link" id="backShoot">穿搭组图 <i data-i="next"></i></button></div>
+<div class="kitStart"><div class="row twin reelTools"><button id="makeReels" class="primary"><i data-i="film"></i>批量剪成 6 秒</button><button id="goNext" class="ghost">选帧续拍 <i data-i="next"></i></button></div>
+<button id="makeKit" class="link">用佩戴图和动作视频准备 ComfyUI 任务包</button></div>
+</aside>
+<aside class="card takeCard" id="nextKit" hidden>
+<div class="row"><h2>选帧续拍</h2><button id="nextExample" class="link">载入抬杯与放杯示例</button></div>
+<button id="firstMovie" class="drop compact"><i data-i="film"></i><span>1　选择第一段视频</span></button>
+<input id="firstMovieFile" type="file" accept=".mp4,.m4v,.mov" hidden>
+<div class="nextScrub"><div class="row"><label for="firstCut">2　找到动作的停顿处</label><output id="cutLabel">尚未选帧</output></div>
+<input id="firstCut" type="range" min="0" max="1" step="0.001" value="0" disabled>
+<div class="row"><button class="quiet" id="cutPrev">往前一点</button><button class="link" id="useNow">取播放位置</button><button class="quiet" id="cutNext">往后一点</button></div></div>
+<div class="twin row"><button class="ghost" id="saveStill"><i data-i="export"></i>保存这帧</button><button class="ghost" id="planNext">用这帧做续拍计划</button></div>
+<p class="help">选清楚的一帧，续拍只描述下一个动作。可离线保存，创建计划时仅把这一帧交给本机，确认提交后才会发送给智谱。</p>
+<div class="spacerRule"></div>
+<button id="nextMovie" class="drop compact"><i data-i="film"></i><span>3　选择已有的续拍视频</span></button>
+<input id="nextMovieFile" type="file" accept=".mp4,.m4v,.mov" hidden>
+<label class="check"><input id="autoJoin" type="checkbox" checked>自动寻找与续拍开头最接近的一帧</label>
+<button id="joinNow" class="primary" disabled>在本机拼接两段</button>
+<div class="row"><button class="link" id="showFirst" disabled>预览前段</button><button class="link" id="showNext" disabled>预览续拍</button><button class="link" id="joinBatch">批量配对</button></div>
+<p class="help">两段正向播放，自动匹配亮度并补帧。无声 MP4，保留原文件。每段不超过 12 秒，两段合计最多 160 MB。拼接不调用云端。</p>
+<div id="joinInfo" role="status" class="help"></div>
+</aside>
+<aside class="card takeCard" id="actionKit" hidden>
+<div class="row"><h2>1　选择佩戴图</h2><button class="link" id="refDemo">载入举杯示例</button></div>
+<div class="twin row"><button class="quiet" id="refPhoto"><i data-i="upload"></i>导入多张照片</button><button class="quiet" id="refUse">从微动素材添加</button></div>
+<input id="refFiles" type="file" multiple accept="image/*,.heic,.heif" hidden><div id="refList"></div>
+<label class="field" for="refLook">人物、商品和场景 <small>逐张保存</small><textarea id="refLook" maxlength="850" rows="2" placeholder="如 奶白针织衫，右手一条珍珠手链，窗边自然光"></textarea></label>
+<div class="row"><h2>2　共用动作视频</h2><button class="link" id="refWatch">查看视频</button></div>
+<button class="drop compact" id="refMovie"><i data-i="film"></i><span id="movieName">导入 MP4、MOV 或 WebM</span></button>
+<input id="movieFile" type="file" accept=".mp4,.mov,.webm,.m4v,video/mp4,video/quicktime,video/webm" hidden>
+<div class="row"><label>从 <input type="number" id="refStart" min="0" max="3600" step="0.1" value="0"> 秒开始</label><label>画幅 <select id="refAspect"><option>3:4</option><option>9:16</option></select></label></div>
+<label class="field">动作描述 <small>本批共用</small><textarea id="refMove" maxlength="650" rows="2" placeholder="写实际发生的动作，如 手慢慢抬到下巴旁，手腕向窗外轻转。"></textarea></label>
+<p class="help">用自有或已授权的 4 至 6 秒单镜头，最长截取前 3.375 秒。视频上限 160 MB。保持手别、道具和景别一致。</p>
+<div class="kitStart"><button id="buildRef" class="primary">本机导出动作参考包</button><p class="help">包含人物动作、轮廓控制两套工作流。只保存到本机，不会提交画境或自动下载模型。</p></div>
+<div id="kitStatus" role="status" hidden></div>
+</aside>
+<aside class="card takeCard" id="repairKit" hidden>
+<div class="row"><h2>首饰局部修复</h2></div>
+<div class="twin row"><button class="quiet" id="repairLift">载入抬杯短版</button><button class="quiet" id="repairDemo">载入第一次原片</button></div>
+<p class="help">用生成视频时的首帧图，把变糊的花心或小图案带回视频。只适合轻微转动、没有遮挡的单镜头。</p>
+<button id="detailImage" class="drop compact"><i data-i="upload"></i><span>1　导入原始首帧照片</span></button>
+<input id="detailImageFile" type="file" accept="image/*,.heic,.heif" hidden>
+<button id="detailVideo" class="drop compact"><i data-i="film"></i><span>2　导入同图生成的单镜头短片</span></button>
+<input id="detailVideoFile" type="file" accept=".mp4,.mov,.m4v" hidden>
+<div class="row"><b>3　点照片上的饰品中心</b><button id="detailFocus" class="link">回到选区</button></div>
+<div class="detailSize"><label for="detailRadius">半径</label><input type="range" min="1.5" max="10" step=".1" id="detailRadius" value="3.8"><output id="radiusNum">3.8%</output></div>
+<div class="takeInfo"><b>本机跟踪 · 输出无声 MP4</b><p>短片不超过 8 秒，最长边不超过 2048 像素。选区尽量只包住图案。匹配不足 85% 时停止，个别失配帧会保留原画面。请检查局部有没有滑动。</p></div>
+<button class="primary" disabled id="doRepair">跟踪并修复这条视频</button>
+<div id="detailStatus" class="help" role="status"></div></aside>
+</div></section>
+<section id="compare" class="view" hidden>
+<div class="smallHead"><div><h1>同一张照片，四种动效</h1><p>观察握姿、金色瓶盖和瓶底的「50 mL」。点击单条可看原片。</p></div><button class="ghost" data-folder="sample"><i data-i="folder"></i>打开样片目录</button></div>
+<div class="compareWrap"><div class="cinema"><video id="compareFilm" controls muted playsinline preload="none" poster="/sample/photo"></video></div>
+<div class="choices" id="cuts">
+<button class="on" data-cut="grid"><b>同时对比四版</b><small>5.1 秒 · 右下保留云端 AI 标识</small></button>
+<button data-cut="push"><b>01　整图轻推</b><small>整张照片缓慢靠近。细线、珠链、透明边缘优先试这一版。</small></button>
+<button data-cut="slide"><b>02　分层横移</b><small>落叶和瓶身移动速度不同，适合有层次的实拍背景。</small></button>
+<button data-cut="wrist"><b>03　手持微摆</b><small>整只手随瓶子轻转。原有握姿和印字更稳定，适合商品特写。</small></button>
+<button data-cut="flash"><b>04　云端生成</b><small>反光和手指变化更自然。约 3.8 秒时容量数字失真，不宜直接当商品广告。</small></button>
+<button class="primary" id="tryDemo">用这张图开始</button>
+<p class="help">示例静帧由画境生成，商品为虚构。前三条本机样片适合循环。右下为一次智谱 CogVideoX-Flash 试验，建议单次播放。</p>
+</div></div>
+</section>
+</main>
+<button id="progress" hidden><i data-i="film"></i><span></span><progress max="1" value="0"></progress><i data-i="next"></i></button>
+<dialog id="panel"><div id="dialogHead" class="row"><h2 id="panelTitle"></h2><button class="circle" id="close" aria-label="关闭"><i data-i="x"></i></button></div><div id="content"></div></dialog>
+<div role="status" aria-live="polite" id="toast" hidden></div>
+</body></html>

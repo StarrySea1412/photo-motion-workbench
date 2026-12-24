@@ -1,0 +1,28 @@
+{
+  "preparation_only": true,
+  "model_was_run": false,
+  "source": "Fictional NOEMA photograph with prior CogVideoX-Flash clip",
+  "width": 960,
+  "height": 1280,
+  "timebase": 16,
+  "frames": 81,
+  "point_count": 6,
+  "anchor": "Original photo. Six printed-face points share one fitted affine per frame.",
+  "track_shape": [
+    1,
+    81,
+    6,
+    2
+  ],
+  "visibility_shape": [
+    1,
+    81,
+    6
+  ],
+  "xy_units": "pixel",
+  "range_xy": [
+    107.0,
+    137.39999389648438
+  ],
+  "max_dist_from_first": 75.5999984741211
+}
